@@ -4,6 +4,7 @@ import {
   Crosshair,
   LayoutDashboard,
   Cctv,
+  MonitorDot,
   Car,
   Settings,
   LogOut,
@@ -49,6 +50,12 @@ const data = {
       title: "Surveillance",
       url: "/dashboard/surveillance",
       icon: Cctv,
+      badge: "LIVE",
+    },
+    {
+      title: "Live Monitoring",
+      url: "/dashboard/live-monitoring",
+      icon: MonitorDot,
       badge: "LIVE",
     },
     {
