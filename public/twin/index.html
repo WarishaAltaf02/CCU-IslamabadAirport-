@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IIAP · PTB Level 3 — 3D Digital Twin</title>
+    <script type="module" crossorigin src="/twin/assets/index-GJYTsxIw.js"></script>
+    <link rel="stylesheet" crossorigin href="/twin/assets/index-cQMQtscZ.css">
+  </head>
+  <body>
+    <div id="console">
+      <aside id="rail-left" class="rail"></aside>
+      <div class="rail-drag" id="drag-left"></div>
+
+      <main id="center">
+        <div id="vp-header"></div>
+        <div id="viewport">
+          <div id="app"></div>
+          <div id="labels"></div>
+        </div>
+        <div id="vp-footer"></div>
+      </main>
+
+      <div class="rail-drag" id="drag-right"></div>
+      <aside id="rail-right" class="rail"></aside>
+    </div>
+
+    <!-- overlays kept at body level so their fixed positioning tracks the window -->
+    <div id="tooltip"></div>
+    <div id="panel" class="hidden"></div>
+    <div id="wkhint" class="hidden">WASD move · <b>Shift</b> sprint · mouse look · <b>Esc</b> exit · <b>F</b> auto-walk flow</div>
+
+  </body>
+</html>

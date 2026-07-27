@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useASF, seedIncidents, type Zone, type Incident, type ASFGroup } from "@/components/asf-context";
-import { DigitalTwin3D } from "@/components/digital-twin";
 import VideoFeedWithOverlays from "@/components/video-feed-with-overlays";
 import {
   Crosshair,
@@ -1647,7 +1646,6 @@ export default function DashboardPage() {
     setIncidents(seedIncidents);
   }, [setIncidents]);
   const [mounted, setMounted] = useState(false);
-  const [show3DView, setShow3DView] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<SecurityEvent | null>(null);
   const [selectedCamera, setSelectedCamera] = useState<typeof cameras[0] | null>(null);
   const [selectedIncident, setSelectedIncident] = useState<string | null>(null);
@@ -1731,13 +1729,13 @@ export default function DashboardPage() {
                     {z}
                   </span>
                 ))}
-                <button
-                  onClick={() => setShow3DView(true)}
+                <Link
+                  href="/digital-twin"
                   className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-tactical-cyan/40 bg-tactical-cyan/10 hover:bg-tactical-cyan/20 font-mono text-[10px] font-bold tracking-wider uppercase text-tactical-cyan transition-colors cursor-pointer"
                 >
                   <Box className="h-3 w-3" />
                   3D View
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -1992,29 +1990,6 @@ export default function DashboardPage() {
         <ASFGroupDetailModal group={selectedGroupDetail} onClose={() => setSelectedGroupDetail(null)} />
       )}
 
-      {/* PTB 3D Digital Twin Modal */}
-      {show3DView && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-background/90 backdrop-blur-sm" onClick={() => setShow3DView(false)} />
-          <div className="relative z-10 w-full h-full max-w-[1600px] bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-border/40 bg-secondary/60 shrink-0">
-              <div className="flex items-center gap-2">
-                <Box className="h-4 w-4 text-tactical-cyan" />
-                <span className="font-mono font-bold text-foreground text-sm">PTB — 3D Digital Twin</span>
-              </div>
-              <button
-                onClick={() => setShow3DView(false)}
-                className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="relative flex-1 min-h-0">
-              <DigitalTwin3D />
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
