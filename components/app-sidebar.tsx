@@ -6,6 +6,8 @@ import {
   Cctv,
   MonitorDot,
   Car,
+  Workflow,
+  Users,
   Settings,
   LogOut,
   Sun,
@@ -62,6 +64,16 @@ const data = {
       title: "Vehicle Access",
       url: "/dashboard/vehicles",
       icon: Car,
+    },
+    {
+      title: "Service Creation",
+      url: "/dashboard/service-creation",
+      icon: Workflow,
+    },
+    {
+      title: "Task Assignment",
+      url: "/dashboard/workforce",
+      icon: Users,
     },
     {
       title: "ASF Patrols",
