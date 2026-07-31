@@ -24,12 +24,17 @@ export interface CameraFeed {
 // a `detectionSrc` shows its plain feed on the tile and the annotated detection
 // feed inside the live view; a camera without one (no plain feed yet) shows the
 // detection feed in both places. More D1–D8 cameras are added as data arrives.
+// Large detection feeds live in a PRIVATE Azure Blob container. They are streamed
+// through a server-side proxy (app/api/camera-feed/[name]) that holds the SAS
+// server-side, so the token is never exposed to the browser.
+const BLOB_BASE = "/api/camera-feed";
+
 export const CAMERA_FEEDS: CameraFeed[] = [
   {
     id: "CAM-D2",
     name: "D2 · VEHICLE INSPECTION",
     zone: "Perimeter · Vehicle",
-    src: "/videos/d2.mp4", // detection feed (no plain feed available yet)
+    src: `${BLOB_BASE}/d2.mp4`, // detection feed (no plain feed available yet)
     status: "live",
     dataset: "d2",
   },
@@ -37,7 +42,7 @@ export const CAMERA_FEEDS: CameraFeed[] = [
     id: "CAM-D3",
     name: "D3 · PLATE DETECTION",
     zone: "Perimeter · Vehicle",
-    src: "/videos/d3.mp4", // detection feed on both the tile and the live view
+    src: `${BLOB_BASE}/d3.mp4`, // detection feed on both the tile and the live view
     status: "live",
     dataset: "d3",
   },
