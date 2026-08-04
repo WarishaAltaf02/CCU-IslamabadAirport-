@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   Cctv,
@@ -301,6 +301,67 @@ function timeNow() {
   return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
+// Grid tiles stream large (90–325 MB) MP4s. Mounting all 16 <video autoPlay>
+// elements at once queues ~3 GB of downloads and starves the browser's ~6
+// connections-per-host budget, so tiles stall and navigation lags. LazyVideo
+// only attaches `src` (and plays) while the tile is on-screen, and unloads it
+// when scrolled away — so at most the visible tiles ever download concurrently.
+function LazyVideo({ src, className }: { src: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      // Start fetching a little before the tile scrolls into view.
+      { rootMargin: "150px", threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (inView) {
+      if (el.getAttribute("src") !== src) {
+        el.setAttribute("src", src);
+        el.load();
+      }
+      el.play?.().catch(() => {});
+    } else if (el.getAttribute("src")) {
+      // Free the network connection + decoder for off-screen tiles.
+      el.pause();
+      el.removeAttribute("src");
+      el.load();
+      setLoaded(false);
+    }
+  }, [inView, src]);
+
+  return (
+    <>
+      <video
+        ref={ref}
+        loop
+        muted
+        playsInline
+        preload="none"
+        onLoadedData={() => setLoaded(true)}
+        className={className}
+      />
+      {!loaded && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground/25 pointer-events-none">
+          <Cctv className="h-8 w-8 mb-1.5 animate-pulse" />
+          <span className="font-mono text-[9px] tracking-[0.2em] font-bold">STANDBY</span>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function LiveMonitoringPage() {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
@@ -466,12 +527,8 @@ export default function LiveMonitoringPage() {
                 <div className="absolute inset-0 z-0 bg-muted/50 flex items-center justify-center">
                   {cam.status === "live" ? (
                     <>
-                      <video
+                      <LazyVideo
                         src={cam.src}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
                         className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       <div className="absolute top-2 right-2 z-20 opacity-0 group-hover:opacity-100 transition-opacity bg-background/70 p-1.5 rounded backdrop-blur border border-border/30 hidden md:flex items-center justify-center pointer-events-none">
