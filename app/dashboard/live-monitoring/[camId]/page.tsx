@@ -30,7 +30,7 @@ import {
   type DetectionType,
   type DetectionFlag,
 } from "@/lib/live-monitoring-detections";
-import { DATASETS } from "@/lib/live-monitoring/datasets";
+import { DATASET_LOADERS, type DetectionDataset } from "@/lib/live-monitoring/datasets";
 import type { DetectionVehicle, DetectionTimelineRow } from "@/lib/live-monitoring/detection-types";
 
 // New subjects are revealed one at a time, REVEAL_MS apart, to feel like a live
@@ -702,10 +702,19 @@ function DatasetLiveView({ camera }: { camera: CameraFeed }) {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // The camera's real detection dataset (vehicles + per-second timeline).
-  const ds = DATASETS[camera.dataset as string];
-  const VEHICLES = ds.vehicles;
-  const TIMELINE = ds.timeline;
+  // The camera's real detection dataset (vehicles + per-second timeline),
+  // code-split and loaded on demand so this route only downloads the one
+  // camera's data instead of every camera's dataset at once.
+  const [ds, setDs] = useState<DetectionDataset | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    DATASET_LOADERS[camera.dataset as string]().then((loaded) => {
+      if (!cancelled) setDs(loaded);
+    });
+    return () => { cancelled = true; };
+  }, [camera.dataset]);
+  const VEHICLES = ds?.vehicles ?? [];
+  const TIMELINE = ds?.timeline ?? [];
 
   const [tab, setTab] = useState<"vehicles" | "timeline">("vehicles");
   const [clipTime, setClipTime] = useState(0);

@@ -45,7 +45,10 @@ export async function GET(
   }
   if (!headers.has("content-type")) headers.set("content-type", "video/mp4");
   if (!headers.has("accept-ranges")) headers.set("accept-ranges", "bytes");
-  headers.set("cache-control", "private, max-age=3600");
+  // Video content is identical for every viewer and the route has no auth
+  // check of its own, so it's safe to let Vercel's edge network cache it —
+  // s-maxage lets the CDN serve repeat views without re-fetching from Azure.
+  headers.set("cache-control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
 
   return new Response(upstream.body, { status: upstream.status, headers });
 }
