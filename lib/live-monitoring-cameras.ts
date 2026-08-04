@@ -139,40 +139,6 @@ export const CAMERA_FEEDS: CameraFeed[] = [
     status: "live",
     dataset: "d6h1",
   },
-  {
-    id: "CAM-D6H2",
-    name: "D6 · Hour 2",
-    zone: "Unassigned Zone",
-    src: `${BLOB_BASE}/D6_hourly_video_2.mp4`,
-    status: "live",
-    dataset: "d6h2",
-  },
-  {
-    // No AI-vision output yet (phase1.json missing) — plain video feed only,
-    // falls back to the synthetic live-roster generator. Backfill `dataset`
-    // once the pipeline output for this segment arrives.
-    id: "CAM-D7H2",
-    name: "D7 · Hour 2",
-    zone: "Unassigned Zone",
-    src: `${BLOB_BASE}/D7_hourly_video_2.mp4`,
-    status: "live",
-  },
-  {
-    // No AI-vision output yet — plain video feed only, see CAM-D7H2 note above.
-    id: "CAM-D8H1",
-    name: "D8 · Hour 1",
-    zone: "Unassigned Zone",
-    src: `${BLOB_BASE}/D8_hourly_video_1.mp4`,
-    status: "live",
-  },
-  {
-    // No AI-vision output yet — plain video feed only, see CAM-D7H2 note above.
-    id: "CAM-D8H2",
-    name: "D8 · Hour 2",
-    zone: "Unassigned Zone",
-    src: `${BLOB_BASE}/D8_hourly_video_2.mp4`,
-    status: "live",
-  },
 ];
 
 export const CAMERA_GROUPS = [
