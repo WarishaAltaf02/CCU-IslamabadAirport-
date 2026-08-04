@@ -46,3 +46,7 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# raw AI-vision pipeline output (phase1.json/crops/plates per segment) — only
+# the selected images the build script copies into public/detections/ ship
+/airport videos/
