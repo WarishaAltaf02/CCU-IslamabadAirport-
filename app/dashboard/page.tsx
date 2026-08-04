@@ -328,9 +328,9 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
   }, [incident.id]);
 
   useEffect(() => {
-    if (incident.id === "EVT-208" || incident.id === "EVT-010") {
+    if (incident.id === "EVT-209" || incident.id === "EVT-010") {
       setUnattendedBagTime(492); // 8 min 12 sec
-    } else if (incident.id === "EVT-207") {
+    } else if (incident.id === "EVT-208") {
       setUnattendedBagTime(342); // 5 min 42 sec
     } else {
       return;
@@ -377,7 +377,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
 
         {/* Scrollable body */}
         <div className="overflow-y-auto flex-1 p-6 space-y-5 font-mono text-xs">
-          {incident.kind === "stolen_vehicle" || incident.id === "EVT-205" || incident.id === "EVT-206" || incident.kind === "unattended_baggage" || incident.kind === "perimeter_breach" ? (
+          {incident.kind === "stolen_vehicle" || incident.kind === "flagged_person" || incident.kind === "unattended_baggage" || incident.kind === "perimeter_breach" ? (
             <>
               {/* Top Row: Split 50/50 */}
               <div className="grid grid-cols-1 md:grid-cols-[1fr_150px] gap-5">
@@ -419,7 +419,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
                       </div>
                       <div className="bg-card border border-border/40 p-2.5 rounded">
                         <span className="block text-[9px] text-muted-foreground uppercase mb-0.5">CNIC ID NUMBER</span>
-                        <span className="font-bold text-tactical-red text-xs tracking-widest">{incident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                        <span className="font-bold text-tactical-red text-xs tracking-widest">{incident.id === "EVT-206" ? "34462-7850701-1" : incident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                       </div>
                       <div className="bg-card border border-border/40 p-2.5 rounded">
                         <span className="block text-[9px] text-muted-foreground uppercase mb-0.5">NATIONALITY</span>
@@ -560,7 +560,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
                       <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tactical-red text-white text-[7px] font-bold font-mono tracking-widest animate-pulse">
-                        FLAGGED: {incident.id === "EVT-207" ? "5 MINS" : "8 MINS"}
+                        FLAGGED: {incident.id === "EVT-208" ? "5 MINS" : "8 MINS"}
                       </div>
                     </div>
                   ) : incident.kind === "perimeter_breach" ? (
@@ -645,7 +645,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
                     </div>
                     <p className="text-[9px] text-muted-foreground leading-relaxed font-mono">
                       ECL Entry No: <span className="text-foreground font-bold">{incident.detail.firNo}</span> · Ministry of Interior
-                      <br />Name: <span className="text-foreground font-bold">{incident.detail.personName}</span> · CNIC: <span className="text-tactical-red font-bold">{incident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                      <br />Name: <span className="text-foreground font-bold">{incident.detail.personName}</span> · CNIC: <span className="text-tactical-red font-bold">{incident.id === "EVT-206" ? "34462-7850701-1" : incident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                     </p>
                     <span className="text-[8px] text-tactical-cyan tracking-widest uppercase group-hover:underline block mt-0.5">
                       Click to view scanned Exit Control List (ECL) →
@@ -973,7 +973,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
       </div>
 
       {/* ── FIR/WARRANT SCAN MODAL ── */}
-      {showFirDetail && (incident.kind === "stolen_vehicle" || incident.id === "EVT-205" || incident.id === "EVT-206") && incident.detail && (incident.detail.firImage || incident.kind === "flagged_person") && (
+      {showFirDetail && (incident.kind === "stolen_vehicle" || incident.kind === "flagged_person") && incident.detail && (incident.detail.firImage || incident.kind === "flagged_person") && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/75 backdrop-blur-sm"
@@ -1062,9 +1062,9 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
                             {[
                               { sr: "01", name: "Muhammad Haroon", cnic: "61101-9876543-1", passport: "PK77651", cat: "A-Security", matchId: "EVT-205" },
                               { sr: "02", name: "Muhammad Ali Khan", cnic: "34462-7850701-1", passport: "CV1103382", cat: "B-Fraud", matchId: "EVT-206" },
-                              { sr: "03", name: "Tariq Mehmood", cnic: "42201-1234567-3", passport: "AB1029384", cat: "C-Admin" },
-                              { sr: "04", name: "Shahida Parveen", cnic: "35202-9876543-2", passport: "CD2039485", cat: "B-Fraud" },
-                              { sr: "05", name: "Zarrar Shah", cnic: "61101-1122334-5", passport: "EF3049586", cat: "A-Security" }
+                              { sr: "03", name: "Ahmed Raza Qureshi", cnic: "37405-1234567-9", passport: "PK88342", cat: "B-Fraud", matchId: "EVT-207" },
+                              { sr: "04", name: "Tariq Mehmood", cnic: "42201-1234567-3", passport: "AB1029384", cat: "C-Admin" },
+                              { sr: "05", name: "Shahida Parveen", cnic: "35202-9876543-2", passport: "CD2039485", cat: "B-Fraud" },
                             ].map((row) => {
                               const isMatch = incident.id === row.matchId;
                               return (
@@ -1137,7 +1137,7 @@ function IncidentDetailModal({ incident, onClose }: { incident: Incident; onClos
                 </p>
                 {(incident.kind === "flagged_person" ? [
                   ["Suspect Name", incident.detail?.personName || ""],
-                  ["CNIC Number", incident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"],
+                  ["CNIC Number", incident.id === "EVT-206" ? "34462-7850701-1" : incident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"],
                   ["Passport No.", incident.detail?.passport || ""],
                   ["ECL Reference", incident.detail?.firNo || ""],
                   ["ECL Entry Date", incident.detail?.firDate || ""],

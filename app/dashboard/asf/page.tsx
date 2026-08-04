@@ -140,9 +140,9 @@ export default function ASFPage() {
   }, [selectedIncident]);
 
   useEffect(() => {
-    if (selectedIncident === "EVT-208") {
+    if (selectedIncident === "EVT-209") {
       setUnattendedBagTime(492); // 8 min 12 sec
-    } else if (selectedIncident === "EVT-207") {
+    } else if (selectedIncident === "EVT-208") {
       setUnattendedBagTime(342); // 5 min 42 sec
     } else {
       return;
@@ -651,7 +651,7 @@ export default function ASFPage() {
                   </div>
                 </div>
                 <div className="p-4 space-y-3.5 overflow-y-auto flex-1 font-mono text-xs">
-                  {activeIncident.kind === "stolen_vehicle" || activeIncident.id === "EVT-205" || activeIncident.id === "EVT-206" || activeIncident.kind === "queue_congestion" || activeIncident.kind === "unattended_baggage" || activeIncident.kind === "perimeter_breach" ? (
+                  {activeIncident.kind === "stolen_vehicle" || activeIncident.id === "EVT-205" || activeIncident.id === "EVT-206" || activeIncident.id === "EVT-207" || activeIncident.kind === "queue_congestion" || activeIncident.kind === "unattended_baggage" || activeIncident.kind === "perimeter_breach" ? (
                     <>
                       {/* Top Row: Split 50/50 */}
                       <div className={`grid grid-cols-1 ${activeIncident.kind === "queue_congestion" ? "" : "md:grid-cols-[1fr_95px]"} gap-4`}>
@@ -696,7 +696,7 @@ export default function ASFPage() {
                               </div>
                               <div className="bg-card border border-border/40 p-2 rounded">
                                 <span className="text-muted-foreground block text-[8px] uppercase">CNIC ID NUMBER</span>
-                                <span className="text-tactical-red font-bold truncate block">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                                <span className="text-tactical-red font-bold truncate block">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : activeIncident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                               </div>
                             </div>
                           ) : activeIncident.kind === "queue_congestion" ? (
@@ -893,7 +893,7 @@ export default function ASFPage() {
                             <p className="text-[9px] text-muted-foreground leading-normal font-mono">
                               ECL Entry: <span className="text-foreground font-bold">{detail.firNo}</span>
                               <br />Name: <span className="text-foreground font-bold">{detail.personName}</span>
-                              <br />CNIC: <span className="text-tactical-red font-bold">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                              <br />CNIC: <span className="text-tactical-red font-bold">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : activeIncident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                             </p>
                             <span className="text-[8px] text-tactical-cyan tracking-widest uppercase group-hover:underline block mt-0.5">
                               View official ECL watchlist →
@@ -1498,7 +1498,7 @@ export default function ASFPage() {
             </div>
 
             {/* Content Body */}
-            {activeIncident.kind === "stolen_vehicle" || activeIncident.id === "EVT-205" || activeIncident.id === "EVT-206" ? (
+            {activeIncident.kind === "stolen_vehicle" || activeIncident.id === "EVT-205" || activeIncident.id === "EVT-206" || activeIncident.id === "EVT-207" ? (
               /* Stolen Vehicle / Suspect Haroon Maximized Detail Card - Matches Command Center layout */
               <div className="flex-1 overflow-y-auto p-6 space-y-5 font-mono text-xs bg-secondary/15">
                 {/* Top Row: Split 50/50 */}
@@ -1544,7 +1544,7 @@ export default function ASFPage() {
                         </div>
                         <div className="bg-card border border-border/40 p-2.5 rounded">
                           <span className="block text-[9px] text-muted-foreground uppercase mb-0.5">CNIC ID NUMBER</span>
-                          <span className="font-bold text-tactical-red text-xs tracking-widest">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                          <span className="font-bold text-tactical-red text-xs tracking-widest">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : activeIncident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                         </div>
                         <div className="bg-card border border-border/40 p-2.5 rounded">
                           <span className="block text-[9px] text-muted-foreground uppercase mb-0.5">NATIONALITY</span>
@@ -1679,7 +1679,7 @@ export default function ASFPage() {
                       </div>
                       <p className="text-[9px] text-muted-foreground leading-relaxed font-mono">
                         ECL Entry No: <span className="text-foreground font-bold">{detail.firNo}</span> · Ministry of Interior
-                        <br />Name: <span className="text-foreground font-bold">{detail.personName}</span> · CNIC: <span className="text-tactical-red font-bold">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"}</span>
+                        <br />Name: <span className="text-foreground font-bold">{detail.personName}</span> · CNIC: <span className="text-tactical-red font-bold">{activeIncident.id === "EVT-206" ? "34462-7850701-1" : activeIncident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"}</span>
                       </p>
                       <span className="text-[8px] text-tactical-cyan tracking-widest uppercase group-hover:underline block mt-0.5">
                         Click to view scanned Exit Control List (ECL) →
@@ -2055,7 +2055,7 @@ export default function ASFPage() {
       )}
 
       {/* ── FIR/WARRANT SCAN MODAL ── */}
-      {showFirDetail && (activeIncident?.kind === "stolen_vehicle" || activeIncident?.id === "EVT-205" || activeIncident?.id === "EVT-206") && detail && (detail.firImage || activeIncident.kind === "flagged_person") && (
+      {showFirDetail && (activeIncident?.kind === "stolen_vehicle" || activeIncident?.kind === "flagged_person") && detail && (detail.firImage || activeIncident.kind === "flagged_person") && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/75 backdrop-blur-sm"
@@ -2144,9 +2144,9 @@ export default function ASFPage() {
                             {[
                               { sr: "01", name: "Muhammad Haroon", cnic: "61101-9876543-1", passport: "PK77651", cat: "A-Security", matchId: "EVT-205" },
                               { sr: "02", name: "Muhammad Ali Khan", cnic: "34462-7850701-1", passport: "CV1103382", cat: "B-Fraud", matchId: "EVT-206" },
-                              { sr: "03", name: "Tariq Mehmood", cnic: "42201-1234567-3", passport: "AB1029384", cat: "C-Admin" },
-                              { sr: "04", name: "Shahida Parveen", cnic: "35202-9876543-2", passport: "CD2039485", cat: "B-Fraud" },
-                              { sr: "05", name: "Zarrar Shah", cnic: "61101-1122334-5", passport: "EF3049586", cat: "A-Security" }
+                              { sr: "03", name: "Ahmed Raza Qureshi", cnic: "37405-1234567-9", passport: "PK88342", cat: "B-Fraud", matchId: "EVT-207" },
+                              { sr: "04", name: "Tariq Mehmood", cnic: "42201-1234567-3", passport: "AB1029384", cat: "C-Admin" },
+                              { sr: "05", name: "Shahida Parveen", cnic: "35202-9876543-2", passport: "CD2039485", cat: "B-Fraud" },
                             ].map((row) => {
                               const isMatch = activeIncident.id === row.matchId;
                               return (
@@ -2219,7 +2219,7 @@ export default function ASFPage() {
                 </p>
                 {(activeIncident.kind === "flagged_person" ? [
                   ["Suspect Name", detail.personName || ""],
-                  ["CNIC Number", activeIncident.id === "EVT-206" ? "34462-7850701-1" : "61101-9876543-1"],
+                  ["CNIC Number", activeIncident.id === "EVT-206" ? "34462-7850701-1" : activeIncident.id === "EVT-207" ? "37405-1234567-9" : "61101-9876543-1"],
                   ["Passport No.", detail.passport || ""],
                   ["ECL Reference", detail.firNo || ""],
                   ["ECL Entry Date", detail.firDate || ""],

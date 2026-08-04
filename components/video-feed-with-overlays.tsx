@@ -94,7 +94,7 @@ export default function VideoFeedWithOverlays({
   const [bbox, setBbox] = useState<Bbox>({ left: 0, top: 0, width: 0, height: 0, score: 0, visible: false, distanceM: null, tooClose: false });
   const [modelReady, setModelReady] = useState(false);
 
-  const isLoiteringVideo = src?.includes("Loitering_2.mp4") || incidentKind === "perimeter_breach" || incidentId === "EVT-209";
+  const isLoiteringVideo = src?.includes("Loitering_2.mp4") || incidentKind === "perimeter_breach" || incidentId === "EVT-210";
   const isTripwireVideo = incidentId === "EVT-203" || src?.includes("counter_people_que.mp4");
 
   // Run a real COCO-SSD person-detection model against the live video element.

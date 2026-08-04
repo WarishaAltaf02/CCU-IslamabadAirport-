@@ -235,7 +235,31 @@ export const seedIncidents: Incident[] = [
     },
   },
   {
-    id: "EVT-207", type: "UNATTENDED BAGGAGE", typeCode: "red", kind: "unattended_baggage",
+    id: "EVT-207", type: "FLAGGED PERSON", typeCode: "red", kind: "flagged_person",
+    description: "Facial recognition hit at boarding bridge, Gate 7 — subject matches FIA watchlist entry under an active Interpol Blue Notice for suspected identity fraud. Verify identity before onward boarding.",
+    site: "Zone C — Boarding Bridge, Gate 7", zone: "Zone C",
+    camera: "CAM-405 (Boarding Bridge — Gate 7)", videoSrc: "/videos/person-evt207.mp4",
+    lat: 33.5461, lng: 72.8352, reported: "14:05 PKT", requiredCap: "armed",
+    status: "pending", assignedGroup: null, facialMatch: true,
+    detail: {
+      confidence: 92,
+      personName: "Ahmed Raza Qureshi",
+      personId: "FIA-WL-3391",
+      flagReason: "Suspected Identity Fraud — Interpol Blue Notice",
+      threatLevel: "HIGH",
+      passport: "PK88342",
+      nationality: "Pakistani",
+      flight: "PK-786 (ISB → DXB)",
+      firNo: "512/24",
+      firDate: "03-Feb-2024",
+      policeStation: "FIA Immigration Wing, Islamabad",
+      firImage: "/suspect_warrant.png",
+      faceImage: "/suspect_face_evt207.png",
+      cnicImage: "/suspect_cnic_evt207.jpeg",
+    },
+  },
+  {
+    id: "EVT-208", type: "UNATTENDED BAGGAGE", typeCode: "red", kind: "unattended_baggage",
     description: "Unattended baggage (grey trolley suitcase) detected at Terminal L1 Departures, near Stand A seating. CCTV object analytics triggered alert after 5+ minutes of zero passenger contact.",
     site: "Zone B — Departure Terminal Stand A", zone: "Zone B",
     camera: "CAM-322 (Terminal Seating Area)", videoSrc: "/videos/forgotten-trolley-case-stand-a.mp4",
@@ -254,7 +278,7 @@ export const seedIncidents: Incident[] = [
     }
   },
   {
-    id: "EVT-208", type: "UNATTENDED BAGGAGE", typeCode: "red", kind: "unattended_baggage",
+    id: "EVT-209", type: "UNATTENDED BAGGAGE", typeCode: "red", kind: "unattended_baggage",
     description: "Unclaimed luggage left unattended near Carousel 4. Subject custody lost for over 8 minutes. CCTV object analytics triggered abandonment alert.",
     site: "Zone B — Arrivals Baggage Claim", zone: "Zone B",
     camera: "CAM-308 (Baggage Claim)", videoSrc: "/videos/bag_count_output baggeges.mp4",
@@ -273,7 +297,7 @@ export const seedIncidents: Incident[] = [
     }
   },
   {
-    id: "EVT-209", type: "PERIMETER BREACH", typeCode: "red", kind: "perimeter_breach",
+    id: "EVT-210", type: "PERIMETER BREACH", typeCode: "red", kind: "perimeter_breach",
     description: "Perimeter warning triggered in Zone C (Runway West fence boundary). Surveillance feeds confirm subject too close to the secured perimeter fence boundary, violating proximity restrictions.",
     site: "Zone C — Runway West Fence", zone: "Zone C",
     camera: "CAM-002 (Perimeter West)", videoSrc: "/videos/Loitering_2.mp4",
