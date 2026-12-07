@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import OpenAI from "openai";
+import { auth } from "@poly-x/next/server";
 import { readFile } from "fs/promises";
 import { join } from "path";
 
@@ -13,6 +14,10 @@ async function loadKnowledgeBase(): Promise<string> {
 }
 
 export async function POST(request: NextRequest) {
+  if (!(await auth()).isSignedIn) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const body = await request.json();
     const { question, messages } = body;
