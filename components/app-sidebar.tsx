@@ -14,7 +14,8 @@ import {
   Moon,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useAuth, useUser } from "@poly-x/next";
 import { useTheme } from "@/components/theme-provider";
 
 import {
@@ -85,7 +86,8 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
-  const router = useRouter();
+  const { signOut } = useAuth();
+  const user = useUser();
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -185,10 +187,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                     <span className="truncate font-semibold font-mono text-xs">
-                      Operator-01
+                      {user?.displayName ?? user?.email}
                     </span>
                     <span className="truncate text-[10px] text-muted-foreground font-mono">
-                      ops@issm.pk
+                      {user?.email}
                     </span>
                   </div>
                 </SidebarMenuButton>
@@ -208,10 +210,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     </Avatar>
                     <div className="grid flex-1 text-left text-sm leading-tight">
                       <span className="truncate font-semibold font-mono text-xs">
-                        Operator-01
+                        {user?.displayName ?? user?.email}
                       </span>
                       <span className="truncate text-[10px] text-muted-foreground font-mono">
-                        ops@issm.pk
+                        {user?.email}
                       </span>
                     </div>
                   </div>
@@ -232,7 +234,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="text-tactical-red"
-                  onClick={() => router.push("/")}
+                  onClick={() => void signOut({ redirectTo: "/" })}
                 >
                   <LogOut className="mr-2 h-4 w-4" />
                   Log out

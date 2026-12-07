@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@poly-x/next": "^0.18.3",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@tensorflow-models/coco-ssd": "^2.2.3",

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { auth } from "@poly-x/next/server";
 
 export const runtime = "nodejs";
 // Videos are large — never statically cache the handler itself.
@@ -12,6 +13,10 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ name: string }> }
 ) {
+  if (!(await auth()).isSignedIn) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
   const { name } = await params;
 
   // Allow only plain video filenames — no path traversal / query injection.
@@ -45,10 +50,9 @@ export async function GET(
   }
   if (!headers.has("content-type")) headers.set("content-type", "video/mp4");
   if (!headers.has("accept-ranges")) headers.set("accept-ranges", "bytes");
-  // Video content is identical for every viewer and the route has no auth
-  // check of its own, so it's safe to let Vercel's edge network cache it —
-  // s-maxage lets the CDN serve repeat views without re-fetching from Azure.
-  headers.set("cache-control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
+  // Browser cache only. A shared (CDN) cache would serve the video to
+  // requests that never passed the session check above.
+  headers.set("cache-control", "private, max-age=3600");
 
   return new Response(upstream.body, { status: upstream.status, headers });
 }
