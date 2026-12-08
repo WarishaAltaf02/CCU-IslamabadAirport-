@@ -77,11 +77,11 @@ export default function AIAssistantPage() {
         }),
       });
 
-      if (!res.ok) {
-        throw new Error(`API error: ${res.status}`);
-      }
+      const data = await res.json().catch(() => ({}));
 
-      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || `API error: ${res.status}`);
+      }
 
       const assistantMsg: Message = {
         id: `ast-${Date.now()}`,
@@ -95,14 +95,15 @@ export default function AIAssistantPage() {
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
-    } catch {
+    } catch (error) {
       setMessages((prev) => [
         ...prev,
         {
           id: `err-${Date.now()}`,
           role: "assistant",
-          content:
-            "Connection to AI backend failed. Ensure your OPENAI_API_KEY is set in .env and the server is running.",
+          content: `The Alara agent could not answer: ${
+            error instanceof Error ? error.message : "request failed"
+          }`,
           timestamp: new Date().toLocaleTimeString("en-GB", {
             hour: "2-digit",
             minute: "2-digit",

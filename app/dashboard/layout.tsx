@@ -10,6 +10,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { AlertProvider } from "@/components/alert-context";
 import { ASFProvider } from "@/components/asf-context";
+import { CopilotWidget } from "@/components/copilot-widget";
 
 function LiveClock() {
   const [time, setTime] = useState("");
@@ -65,6 +66,7 @@ export default function DashboardLayout({
             {children}
           </div>
         </SidebarInset>
+        <CopilotWidget />
       </SidebarProvider>
     </ASFProvider>
     </AlertProvider>
